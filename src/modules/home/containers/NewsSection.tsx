@@ -10,6 +10,8 @@ import { getNewsList, type NewsItem } from "@/lib/api";
 
 const NewsSection = async () => {
   const news: NewsItem[] = await getNewsList();
+  if (news.length === 0) return null;
+
 
   return (
     <div className="bg-background w-full pb-8 pt-7 md:py-12">

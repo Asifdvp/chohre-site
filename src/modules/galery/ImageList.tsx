@@ -1,5 +1,6 @@
 "use client";
 import Container from "@/components/shared/Container";
+import EmptyState from "@/components/shared/EmptyState";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import PhotoGalery from "@/modules/galery/components/PhotoGalery";
@@ -24,11 +25,16 @@ const ImageList = ({ images }: Props) => {
     };
   }, [open]);
 
+  if (images.length === 0) {
+    return <EmptyState text="Şəkillər tezliklə əlavə olunacaq." />;
+  }
+
   return (
     <Container>
       <div className="grid grid-rows-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         {images.map((image, i) => (
-          <div
+          <button
+            type="button"
             key={image.id}
             className="cursor-pointer overflow-hidden rounded-lg max-h-100"
             onClick={() => {
@@ -38,12 +44,12 @@ const ImageList = ({ images }: Props) => {
           >
             <Image
               src={image.src}
-              alt="Qalereya şəkli"
+              alt={`Çöhrə Estetik Klinikası — qalereya şəkli ${i + 1}`}
               width={400}
               height={300}
               className="object-cover object-center w-full hover:scale-105 transition-transform duration-200"
             />
-          </div>
+          </button>
         ))}
       </div>
       <PhotoGalery

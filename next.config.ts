@@ -2,12 +2,18 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: {
+    serverActions: {
+      // nginx arxasında Host başlığı fərqli gələrsə, əlaqə forması bloklanmasın
+      allowedOrigins: ["cohre.az", "www.cohre.az"],
+    },
+  },
   images: {
     remotePatterns: [
       {
         protocol: "https",
         hostname: "api.cohre.az",
-        pathname: "/uploads/**",
+        pathname: "/**",
       },
     ],
   },

@@ -79,4 +79,8 @@ const bannerData: {
     title: "Qalereya",
     isVisible: false,
   },
+  contact: {
+    title: "Əlaqə",
+    isVisible: true,
+  },
 };

@@ -1,5 +1,6 @@
 "use client";
 import Container from "@/components/shared/Container";
+import EmptyState from "@/components/shared/EmptyState";
 import { useState } from "react";
 import CloseIcon from "@/assets/icons/close.svg";
 import PlayIcon from "@/assets/icons/playButton.svg";
@@ -30,6 +31,10 @@ const VideoList = ({ videos }: Props) => {
   const [selectedVideo, setSelectedVideo] = useState<GalleryVideo | null>(null);
 
   useScrollLock(!!selectedVideo);
+
+  if (videos.length === 0) {
+    return <EmptyState text="Videolar tezliklə əlavə olunacaq." />;
+  }
 
   return (
     <Container>

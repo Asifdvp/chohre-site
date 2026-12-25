@@ -1,67 +1,54 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState } from "react";
 import RightArrow from "@/assets/icons/right-arrow.svg";
+import { sendContactMessage, type ContactState } from "./actions";
+
+const INITIAL_STATE: ContactState = { status: "idle" };
+const LABEL = "block text-black/80 text-sm leading-5 font-medium mb-1";
+const INPUT =
+  "w-full px-4 py-2.5 rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50";
 
 const ContactForm = () => {
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    message: "",
-  });
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-  };
+  const [state, action, pending] = useActionState(
+    sendContactMessage,
+    INITIAL_STATE,
+  );
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3" aria-label="Əlaqə formu">
+    <form action={action} className="space-y-3" aria-label="Əlaqə formu">
       <h2 className="text-base font-semibold text-black/80 mb-2">
-        Bizimlə Əlaqə
+        Bizə yazın
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label
-            htmlFor="contact-name"
-            className="block text-black/80 text-sm leading-5 font-medium mb-1"
-          >
-            Ad və soyad
+          <label htmlFor="contact-name" className={LABEL}>
+            Ad və soyad *
           </label>
           <input
             id="contact-name"
             type="text"
             name="name"
-            disabled
-            value={form.name}
-            onChange={handleChange}
-            className="w-full px-4 py-2.5 rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50"
+            required
+            maxLength={100}
+            defaultValue={state.values?.name}
+            className={INPUT}
             placeholder="Ad və soyad"
-            aria-required="false"
             autoComplete="name"
           />
         </div>
         <div>
-          <label
-            htmlFor="contact-phone"
-            className="block text-sm font-medium mb-1"
-          >
-            Telefon nömrəsi
+          <label htmlFor="contact-phone" className={LABEL}>
+            Telefon nömrəsi *
           </label>
           <input
             id="contact-phone"
             type="tel"
             name="phone"
-            disabled
-            value={form.phone}
-            onChange={handleChange}
-            className="w-full px-4 py-2.5 rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50"
+            required
+            maxLength={30}
+            defaultValue={state.values?.phone}
+            className={INPUT}
             placeholder="+994 XX XXX XX XX"
             autoComplete="tel"
           />
@@ -69,55 +56,56 @@ const ContactForm = () => {
       </div>
 
       <div>
-        <label
-          htmlFor="contact-email"
-          className="block text-sm font-medium mb-1"
-        >
+        <label htmlFor="contact-email" className={LABEL}>
           Email
         </label>
         <input
           id="contact-email"
           type="email"
           name="email"
-          disabled
-          value={form.email}
-          onChange={handleChange}
-          className="w-full px-4 py-2.5 rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50"
+          maxLength={150}
+          defaultValue={state.values?.email}
+          className={INPUT}
           placeholder="example@email.com"
           autoComplete="email"
         />
       </div>
 
       <div>
-        <label
-          htmlFor="contact-message"
-          className="block text-sm font-medium mb-1"
-        >
+        <label htmlFor="contact-message" className={LABEL}>
           Mesajınız
         </label>
         <textarea
           id="contact-message"
           name="message"
-          disabled
-          value={form.message}
-          onChange={handleChange}
-          className="w-full px-4 py-2.5 h-27 rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50"
+          maxLength={2000}
+          defaultValue={state.values?.message}
+          className={`${INPUT} h-27`}
           placeholder="Mesajınızı yazın..."
-          aria-multiline="true"
         />
       </div>
 
-      <div className="flex justify-end mt-7">
+      <div className="hidden" aria-hidden="true">
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <p
+        role="status"
+        className={`text-sm ${state.status === "error" ? "text-red-700" : "text-black/80"}`}
+      >
+        {state.message}
+      </p>
+
+      <div className="flex justify-end mt-4">
         <button
-          disabled
           type="submit"
-          aria-label="Formu göndər"
-          className="backdrop-blur-xl text-white bg-primary px-4 py-1.5 font-500 rounded-[48px] flex items-center gap-3 transition-colors duration-300 ease-in-out disabled:opacity-60"
+          disabled={pending}
+          className="text-white bg-primary px-4 py-1.5 rounded-[48px] flex items-center gap-3 cursor-pointer transition-colors duration-300 ease-in-out disabled:opacity-60"
         >
-          <span>Göndər</span>
-          <div className="bg-white text-primary w-9 h-9 rounded-full flex items-center justify-center">
+          <span>{pending ? "Göndərilir..." : "Göndər"}</span>
+          <span className="bg-white w-9 h-9 rounded-full flex items-center justify-center [&_svg_path]:fill-primary">
             <RightArrow aria-hidden="true" />
-          </div>
+          </span>
         </button>
       </div>
     </form>

@@ -6,70 +6,73 @@ const IMAGE_HOST = process.env.IMAGE_HOST ?? "https://api.cohre.az";
 function toAbsoluteUrl(path: string | null | undefined): string {
   if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;
-  return `${IMAGE_HOST}${path}`;
+  return `${IMAGE_HOST}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
-// ── Exported gallery types ────────────────────────────────────────────────────
+/**
+ * 404 → null. Digər xətalar atılır: siyahı səhifələri son uğurlu versiyanı
+ * saxlayır, detal səhifələri isə 404 yox, 500 qaytarır və Google-un
+ * indeksindən silinmir. Yalnız build zamanı API xətası build-i dayandırmır.
+ */
+async function apiGet<T>(path: string): Promise<T | null> {
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      next: { revalidate: 300 },
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`API ${path}: ${res.status}`);
+    return (await res.json()) as T;
+  } catch (error) {
+    if (process.env.NEXT_PHASE === "phase-production-build") {
+      console.error(`Build zamanı API xətası (${path}):`, error);
+      return null;
+    }
+    throw error;
+  }
+}
 
-export type GalleryImage = { id: number; src: string };
-export type GalleryVideo = { id: number; url: string; title: string };
-
-// ── API response shapes ──────────────────────────────────────────────────────
-
-type DoctorApi = {
-  id: number;
-  fullName: string;
-  specialty: string;
-  imageUrl: string;
-  experienceYears: number;
-  patientsCount: number;
-  rating: number;
-  shortDescription: string;
-  description?: string;
-};
-
-// ── Mapper ───────────────────────────────────────────────────────────────────
-
-function mapDoctor(d: DoctorApi): IDoctorData {
-  return {
-    id: d.id,
-    name: d.fullName,
-    specialty: d.specialty,
-    image: toAbsoluteUrl(d.imageUrl),
-    experience: d.experienceYears,
-    patients: d.patientsCount,
-    rating: d.rating,
-    shortDescription: d.shortDescription,
-    description: d.description ?? "",
-  };
+async function apiGetById<T>(resource: string, id: string): Promise<T | null> {
+  // "01", "1abc" kimi dublikat və səhv URL-lər 404 olur
+  if (!/^[1-9]\d*$/.test(id)) return null;
+  return apiGet<T>(`/${resource}/${id}`);
 }
 
 // ── Doctors ──────────────────────────────────────────────────────────────────
 
-export async function getDoctors(): Promise<IDoctorData[]> {
-  try {
-    const res = await fetch(`${API_BASE}/doctors`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return [];
-    const data: DoctorApi[] = await res.json();
-    return data.map(mapDoctor);
-  } catch {
-    return [];
-  }
+type DoctorApi = {
+  id: number;
+  fullName: string | null;
+  specialty: string | null;
+  imageUrl: string | null;
+  experienceYears: number;
+  patientsCount: number;
+  rating: number;
+  shortDescription: string | null;
+  description?: string | null;
+};
+
+function mapDoctor(d: DoctorApi): IDoctorData {
+  return {
+    id: d.id,
+    name: d.fullName ?? "",
+    specialty: d.specialty ?? "",
+    image: toAbsoluteUrl(d.imageUrl),
+    experience: d.experienceYears,
+    patients: d.patientsCount,
+    rating: d.rating,
+    shortDescription: d.shortDescription ?? "",
+    description: d.description ?? "",
+  };
 }
 
-export async function getDoctorById(id: number): Promise<IDoctorData | null> {
-  try {
-    const res = await fetch(`${API_BASE}/doctors/${id}`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return null;
-    const data: DoctorApi = await res.json();
-    return mapDoctor(data);
-  } catch {
-    return null;
-  }
+export async function getDoctors(): Promise<IDoctorData[]> {
+  const data = await apiGet<DoctorApi[]>("/doctors");
+  return (data ?? []).map(mapDoctor);
+}
+
+export async function getDoctorById(id: string): Promise<IDoctorData | null> {
+  const data = await apiGetById<DoctorApi>("doctors", id);
+  return data && mapDoctor(data);
 }
 
 // ── News ─────────────────────────────────────────────────────────────────────
@@ -92,63 +95,43 @@ export type NewsDetail = {
 
 type NewsListApi = {
   id: number;
-  title: string;
-  publishedDate: string;
-  mainImageUrl: string;
+  title: string | null;
+  publishedDate: string | null;
+  mainImageUrl: string | null;
 };
 
 type NewsDetailApi = {
   id: number;
-  title: string;
-  publishedDate: string;
-  authorName?: string;
-  description: string;
-  images?: { id: number; isMain: boolean; imageUrl: string }[];
-  mainImageUrl?: string;
+  title: string | null;
+  publishedDate: string | null;
+  authorName?: string | null;
+  description: string | null;
+  images?: { id: number; isMain: boolean; imageUrl: string | null }[] | null;
 };
 
 export async function getNewsList(): Promise<NewsItem[]> {
-  try {
-    const res = await fetch(`${API_BASE}/news`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return [];
-    const data: NewsListApi[] = await res.json();
-    return data.map((item) => ({
-      id: item.id,
-      title: item.title,
-      date: item.publishedDate,
-      mainImageUrl: toAbsoluteUrl(item.mainImageUrl),
-    }));
-  } catch {
-    return [];
-  }
+  const data = await apiGet<NewsListApi[]>("/news");
+  return (data ?? []).map((item) => ({
+    id: item.id,
+    title: item.title ?? "",
+    date: item.publishedDate ?? "",
+    mainImageUrl: toAbsoluteUrl(item.mainImageUrl),
+  }));
 }
 
-export async function getNewsById(id: number): Promise<NewsDetail | null> {
-  try {
-    const res = await fetch(`${API_BASE}/news/${id}`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return null;
-    const data: NewsDetailApi = await res.json();
-    const images = data.images?.map((img) => ({
-      ...img,
-      imageUrl: toAbsoluteUrl(img.imageUrl),
-    })) ?? (data.mainImageUrl
-      ? [{ id: 1, isMain: true, imageUrl: toAbsoluteUrl(data.mainImageUrl) }]
-      : []);
-    return {
-      id: data.id,
-      title: data.title,
-      date: data.publishedDate,
-      authorName: data.authorName ?? undefined,
-      description: data.description ?? "",
-      images,
-    };
-  } catch {
-    return null;
-  }
+export async function getNewsById(id: string): Promise<NewsDetail | null> {
+  const data = await apiGetById<NewsDetailApi>("news", id);
+  if (!data) return null;
+  return {
+    id: data.id,
+    title: data.title ?? "",
+    date: data.publishedDate ?? "",
+    authorName: data.authorName ?? undefined,
+    description: data.description ?? "",
+    images: (data.images ?? [])
+      .filter((img) => img.imageUrl)
+      .map((img) => ({ ...img, imageUrl: toAbsoluteUrl(img.imageUrl) })),
+  };
 }
 
 // ── Services ─────────────────────────────────────────────────────────────────
@@ -170,94 +153,91 @@ export type ServiceDetail = {
   faq: { question: string; answer: string }[];
 };
 
+type Nullable<T> = { [K in keyof T]: K extends "id" ? T[K] : T[K] | null };
+
 export async function getServices(): Promise<Service[]> {
-  try {
-    const res = await fetch(`${API_BASE}/services`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return [];
-    const data: (Omit<Service, "iconUrl"> & { iconUrl: string })[] = await res.json();
-    return data.map((item) => ({
-      ...item,
-      iconUrl: toAbsoluteUrl(item.iconUrl),
-    }));
-  } catch {
-    return [];
-  }
+  const data = await apiGet<Nullable<Service>[]>("/services");
+  return (data ?? []).map((item) => ({
+    id: item.id,
+    name: item.name ?? "",
+    iconUrl: toAbsoluteUrl(item.iconUrl),
+    listText: item.listText ?? "",
+  }));
 }
 
-export async function getServiceById(id: number): Promise<ServiceDetail | null> {
-  try {
-    const res = await fetch(`${API_BASE}/services/${id}`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return null;
-    const data: Omit<ServiceDetail, "imageUrl"> & { imageUrl: string } = await res.json();
-    return {
-      ...data,
-      imageUrl: toAbsoluteUrl(data.imageUrl),
-    };
-  } catch {
-    return null;
-  }
+export async function getServiceById(id: string): Promise<ServiceDetail | null> {
+  const data = await apiGetById<Nullable<ServiceDetail>>("services", id);
+  if (!data) return null;
+  return {
+    id: data.id,
+    name: data.name ?? "",
+    imageUrl: toAbsoluteUrl(data.imageUrl),
+    imageAlt: data.imageAlt ?? "",
+    description: data.description ?? "",
+    benefits: data.benefits ?? [],
+    faq: data.faq ?? [],
+  };
 }
 
 // ── Home Stats ───────────────────────────────────────────────────────────────
 
-type HomeStatApi = { id: number; countValue: number; labelText: string };
+type HomeStatApi = { id: number; countValue: number; labelText: string | null };
 export type HomeStat = { id: number; count: number; label: string };
 
 export async function getHomeStats(): Promise<HomeStat[]> {
-  try {
-    const res = await fetch(`${API_BASE}/home-stats`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return [];
-    const data: HomeStatApi[] = await res.json();
-    return data.map((item) => ({
-      id: item.id,
-      count: item.countValue,
-      label: item.labelText,
-    }));
-  } catch {
-    return [];
-  }
+  const data = await apiGet<HomeStatApi[]>("/home-stats");
+  return (data ?? []).map((item) => ({
+    id: item.id,
+    count: item.countValue,
+    label: item.labelText ?? "",
+  }));
 }
 
-// ── Gallery ───────────────────────────────────────────────────────────────────
+// ── Gallery ──────────────────────────────────────────────────────────────────
 
-type GalleryImageApi = { id: number; imageUrl: string };
-type GalleryVideoApi = { id: number; youtubeUrl: string; title: string };
+export type GalleryImage = { id: number; src: string };
+export type GalleryVideo = { id: number; url: string; title: string };
+
+type GalleryImageApi = { id: number; imageUrl: string | null };
+type GalleryVideoApi = {
+  id: number;
+  youtubeUrl: string | null;
+  title: string | null;
+};
 
 export async function getGalleryImages(): Promise<GalleryImage[]> {
-  try {
-    const res = await fetch(`${API_BASE}/gallery/images`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return [];
-    const data: GalleryImageApi[] = await res.json();
-    return data.map((item) => ({
-      id: item.id,
-      src: toAbsoluteUrl(item.imageUrl),
-    }));
-  } catch {
-    return [];
-  }
+  const data = await apiGet<GalleryImageApi[]>("/gallery/images");
+  return (data ?? [])
+    .filter((item) => item.imageUrl)
+    .map((item) => ({ id: item.id, src: toAbsoluteUrl(item.imageUrl) }));
 }
 
 export async function getGalleryVideos(): Promise<GalleryVideo[]> {
-  try {
-    const res = await fetch(`${API_BASE}/gallery/videos`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return [];
-    const data: GalleryVideoApi[] = await res.json();
-    return data.map((item) => ({
+  const data = await apiGet<GalleryVideoApi[]>("/gallery/videos");
+  return (data ?? [])
+    .filter((item) => item.youtubeUrl)
+    .map((item) => ({
       id: item.id,
-      url: item.youtubeUrl,
-      title: item.title ?? "",
+      url: item.youtubeUrl ?? "",
+      title: item.title || "Çöhrə Estetik Klinikası videosu",
     }));
-  } catch {
-    return [];
-  }
+}
+
+// ── Contact ──────────────────────────────────────────────────────────────────
+
+export type ContactMessage = {
+  fullName: string;
+  phone: string;
+  email: string | null;
+  message: string | null;
+};
+
+export async function createContactMessage(body: ContactMessage) {
+  const res = await fetch(`${API_BASE}/contact-messages`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) throw new Error(`API /contact-messages: ${res.status}`);
 }

@@ -2,14 +2,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Səhifə Tapılmadı (404) — Çöhrə Estetik Klinikası",
+  title: "Səhifə Tapılmadı (404)",
   description: "Axtardığınız səhifə mövcud deyil. Ana səhifəyə qayıdın.",
   robots: { index: false, follow: false },
 };
 
 export default function NotFound() {
   return (
-    <main
+    <div
       className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4"
       aria-labelledby="not-found-heading"
     >
@@ -31,6 +31,6 @@ export default function NotFound() {
       >
         Ana Səhifəyə Qayıt
       </Link>
-    </main>
+    </div>
   );
 }

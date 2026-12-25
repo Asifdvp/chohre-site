@@ -1,9 +1,14 @@
 import Container from "@/components/shared/Container";
+import EmptyState from "@/components/shared/EmptyState";
 import NewsScard from "@/modules/home/components/NewsScard";
 import { getNewsList, type NewsItem } from "@/lib/api";
 
 const MediaList = async () => {
   const news: NewsItem[] = await getNewsList();
+
+  if (news.length === 0) {
+    return <EmptyState text="Xəbərlər tezliklə əlavə olunacaq." />;
+  }
 
   return (
     <Container>

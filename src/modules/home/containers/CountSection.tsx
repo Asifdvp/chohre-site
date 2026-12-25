@@ -4,6 +4,8 @@ import { getHomeStats } from '@/lib/api';
 
 const CountSection = async () => {
   const stats = await getHomeStats();
+  if (stats.length === 0) return null;
+
 
   return (
     <div className="bg-white w-full">

@@ -1,11 +1,9 @@
-import dynamic from "next/dynamic";
-const DynamicFooter = dynamic(() => import("@/components/layouts/Footer"), {
-  loading: () => <p>Loading...</p>,
-});
+import Footer from "@/components/layouts/Footer";
 import Navbar from "@/components/layouts/Navbar";
 import "./globals.css";
 import { Inter } from "next/font/google";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const font = Inter({
   weight: ["400", "500", "600", "700"],
@@ -13,7 +11,7 @@ const font = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cohre.az"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Çöhrə Estetik Klinikası Bakı — Dermatoloq, Botoks, Lazer",
     template: "%s | Çöhrə Estetik Klinikası",
@@ -43,30 +41,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "az_AZ",
-    url: "https://cohre.az",
-    siteName: "Çöhrə Estetik Klinikası",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     title: "Çöhrə Estetik Klinikası Bakı — Dermatoloq, Botoks, Lazer",
     description:
       "Bakıda lider estetik klinika. Botoks, filler, mezoterapiya, lazer, akne müalicəsi, saç əkimi FUE. Pulsuz konsultasiya — 070 708 61 61",
-    images: [
-      {
-        url: "/images/mainSection.webp",
-        width: 1200,
-        height: 630,
-        alt: "Çöhrə Estetik Klinikası — Bakı",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Çöhrə Estetik Klinikası Bakı — Dermatoloq, Botoks, Lazer",
-    description:
-      "Bakıda lider estetik klinika. Botoks, filler, mezoterapiya, lazer, akne müalicəsi, saç əkimi FUE. ☎ 070 708 61 61",
-    images: ["/images/mainSection.webp"],
-  },
-  alternates: {
-    canonical: "https://cohre.az",
-  },
+  // Başlıq, təsvir və şəkil hər səhifənin openGraph-ından götürülür
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: "/favicon.ico",
   },
@@ -94,7 +77,7 @@ export default function RootLayout({
         >
           {children}
         </main>
-        <DynamicFooter />
+        <Footer />
       </body>
     </html>
   );
