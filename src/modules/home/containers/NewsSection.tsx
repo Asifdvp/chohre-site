@@ -31,12 +31,12 @@ const NewsSection = async () => {
           }}
           autoPlay
           delay={3000}
-          className="w-full max-w-[83vw]"
+          className="w-full"
         >
           <CarouselContent>
             {news.slice(0, 3).map((card) => (
               <CarouselItem
-                className="lg:basis-1/3 md:basis-1/3 basis-1/1 xs:basis-1/2"
+                className="basis-[85%] sm:basis-1/2 lg:basis-1/3"
                 key={card.id}
               >
                 <NewsScard card={card} />

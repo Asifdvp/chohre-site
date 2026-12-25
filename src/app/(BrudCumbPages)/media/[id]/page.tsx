@@ -25,6 +25,10 @@ const getMainImage = (article: Article) =>
 const getDescription = (article: Article) =>
   toPlainText(article.description) || `${article.title} — ${SITE_NAME}`;
 
+// Səhifə ilk sorğuda yaradılır və API məlumatı kimi 5 dəqiqə keşdə qalır
+export const revalidate = 300;
+export const generateStaticParams = async () => [];
+
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
   const article = await getNewsById((await params).id);
   if (!article) notFound();

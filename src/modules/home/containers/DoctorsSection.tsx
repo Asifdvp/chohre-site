@@ -13,7 +13,7 @@ const DoctorSection = async () => {
   if (doctors.length === 0) return null;
 
   return (
-    <div className="bg-background w-full py-7 px-2 md:py-11">
+    <div className="bg-background w-full py-7 md:py-11">
       <Container>
         <div className="flex items-center justify-between mb-3 md:mb-4">
           <h2 className="text-black/80 text-[20px] leading-7 md:text-[32px] md:leading-8 font-bold">
@@ -31,7 +31,7 @@ const DoctorSection = async () => {
           }}
           autoPlay
           delay={3000}
-          className="w-full mt-4 max-w-[93vw] md:mt-6"
+          className="w-full mt-4 md:mt-6"
         >
           <CarouselContent>
             {doctors.slice(0, 8).map((doctor) => (

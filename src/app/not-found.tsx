@@ -27,7 +27,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="bg-primary text-white rounded-[48px] px-6 py-2.5 font-medium hover:bg-primary/90 transition-colors"
+        className="bg-primary-dark text-white rounded-[48px] px-6 py-2.5 font-medium hover:bg-primary-dark/90 transition-colors"
       >
         Ana Səhifəyə Qayıt
       </Link>

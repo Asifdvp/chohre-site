@@ -19,11 +19,11 @@ const DoctorCard: React.FC<{ doctor: IDoctorData; layer: boolean }> = ({
               alt={`${doctor.name} — ${doctor.specialty}`}
               fill
               sizes="240px"
-              className="object-cover"
+              className="object-cover object-top"
             />
           )}
         </div>
-        <div className="absolute bottom-0 left-0 w-full bg-black/48 text-white p-3 z-10 md:px-4">
+        <div className="absolute bottom-0 left-0 w-full bg-black/60 text-white p-3 z-10 md:px-4">
           <h3 className="text-sm font-semibold leading-5 md:text-base">
             {doctor.name}
           </h3>

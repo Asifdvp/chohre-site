@@ -21,44 +21,41 @@ const Footer = () => {
         <div className="pt-6 pb-3 md:py-8">
           <div className="grid md:grid-cols-12 gap-6 items-start ">
             <div className="md:col-span-3">
-              <h3 className="text-[20px] leading-7 md:text-2xl  md:leading-8 font-bold  text-primary mb-1">
+              <h3 className="text-[20px] leading-7 md:text-2xl  md:leading-8 font-bold  text-primary-dark mb-1">
                 Çöhrə Estetik Klinikası
               </h3>
               <p className="text-sm leading-5 font-normal text-black/60 ">
                 Sağlamlığınızı ciddiyə alan, sizi düşünen və daima qeydinizdə
                 qalan bir normal klinika
               </p>
-              <div className="flex mt-3 nd:mt-6 gap-2">
-                <div className="w-6 h-6 rounded-[50%] bg-primary flex justify-center items-center">
-                  <a
+              <div className="flex mt-3 md:mt-6 gap-2">
+                <a
                     href="https://www.youtube.com/channel/UC1-IViTGbYfEWolkdmuweDg"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Çöhrə Estetik Klinikası YouTube kanalı (yeni sekmədə açılır)"
-                  >
+                  className="w-9 h-9 rounded-full bg-primary-dark flex justify-center items-center"
+                >
                     <YoutubeIcon aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="w-6 h-6 rounded-[50%] bg-primary flex justify-center items-center">
-                  <a
+                </a>
+                <a
                     href="https://www.instagram.com/chohreestetic?igsh=MWVudHFqOW81dGh1dw=="
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Çöhrə Estetik Klinikası Instagram səhifəsi (yeni sekmədə açılır)"
-                  >
+                  className="w-9 h-9 rounded-full bg-primary-dark flex justify-center items-center"
+                >
                     <InstaIcon aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="w-6 h-6 rounded-[50%] bg-primary flex justify-center items-end">
-                  <a
+                </a>
+                <a
                     href="https://www.facebook.com/share/175BwgZKWr/?mibextid=wwXIfr"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Çöhrə Estetik Klinikası Facebook səhifəsi (yeni sekmədə açılır)"
-                  >
+                  className="w-9 h-9 rounded-full bg-primary-dark flex justify-center items-center"
+                >
                     <FbIcon aria-hidden="true" />
-                  </a>
-                </div>
+                </a>
               </div>
             </div>
 
@@ -67,7 +64,7 @@ const Footer = () => {
                 <h4 className="font-medium mb-1 text-[16px] leading-6 text-black/80">
                   Klinika
                 </h4>
-                <ul className="space-y-1 md:space-y-2 text-sm text-black/60 leading-5 font-normal duration-500 ease-in-out list-none p-0 m-0">
+                <ul className="[&_a]:inline-block [&_a]:py-1 text-sm text-black/60 leading-5 font-normal duration-500 ease-in-out list-none p-0 m-0">
                   <li>
                     <Link href="/about" className="hover:text-primary duration-300 ease-in-out">
                       Haqqımızda
@@ -107,7 +104,7 @@ const Footer = () => {
                 Əlaqə
               </h4>
               <address className="not-italic">
-                <ul className="space-y-2 text-sm leading-5 text-black/60 flex flex-col items-start list-none p-0 m-0">
+                <ul className="[&_a]:inline-flex [&_a]:py-1 space-y-1 text-sm leading-5 text-black/70 flex flex-col items-start list-none p-0 m-0">
                   <li className="flex items-center gap-2">
                     <PhoneIcon aria-hidden="true" />
                     <a
@@ -161,8 +158,8 @@ const Footer = () => {
             </button>
           </div>
         </div>
-        <div className="border-t border-black/10  py-4 md:py-5 text-text font-normal text-[14px] leading-5">
-          © Copyright 2026. All rights are reserved
+        <div className="border-t border-black/10  py-4 md:py-5 text-black/70 font-normal text-[14px] leading-5">
+          © 2026 Çöhrə Estetik Klinikası. Bütün hüquqlar qorunur.
         </div>
       </Container>
     </footer>

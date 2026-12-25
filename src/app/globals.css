@@ -3,6 +3,8 @@
 :root {
   --background: rgb(191 205 180 /62%);
   --primary: #7F9276;
+  /* Kiçik yazılar üçün: açıq yaşıl fonda da WCAG AA (4.5:1) kontrastı verir */
+  --primary-dark: #55664D;
   --text-color: #666666;
   --heading-color: rgba(0, 0, 0, 0.8);
 }
@@ -12,6 +14,7 @@
   --color-foreground: var(--foreground);
   --font-inter: var(--font-inter);
   --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
   --color-text: var(--text-color);
   --color-heading: var(--heading-color);
 }
@@ -23,9 +26,9 @@ body {
 
 @layer components {
   .menu-item {
-    @apply relative leading-6 text-[16px] px-3 xl:px-6 cursor-pointer text-inherit hover:text-primary  transition-colors duration-500 ease-in-out;
+    @apply relative inline-block py-2 leading-6 text-[16px] px-3 xl:px-6 cursor-pointer text-inherit hover:text-primary  transition-colors duration-500 ease-in-out;
   }
   .mobil-menu-item {
-    @apply relative   leading-6 text-[16px]  cursor-pointer  text-black/60 hover:text-primary  transition-colors duration-500 ease-in-out;
+    @apply relative block py-2 leading-6 text-[16px] cursor-pointer text-black/80 hover:text-white transition-colors duration-500 ease-in-out;
   }
 }

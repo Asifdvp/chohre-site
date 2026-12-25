@@ -17,6 +17,10 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
+// Səhifə ilk sorğuda yaradılır və API məlumatı kimi 5 dəqiqə keşdə qalır
+export const revalidate = 300;
+export const generateStaticParams = async () => [];
+
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
   const doctor = await getDoctorById((await params).id);
   if (!doctor) notFound();

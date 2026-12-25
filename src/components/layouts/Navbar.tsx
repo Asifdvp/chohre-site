@@ -19,6 +19,24 @@ const Navbar = () => {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [open, setOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+  // Ana səhifədə menyu videonun üstündə şəffafdır, videodan sonra açıq fona keçir
+  const overVideo = isHome && !scrolled && !open;
+
+  useEffect(() => {
+    if (!isHome) return;
+    const update = () => {
+      const hero = document.getElementById("hero");
+      setScrolled(!!hero && hero.getBoundingClientRect().bottom < 72);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [isHome]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "auto";
@@ -30,10 +48,8 @@ const Navbar = () => {
   return (
     <nav
       aria-label="Əsas naviqasiya"
-      className={`z-50 w-full ${
-        isHome
-          ? "sticky top-0 bg-black/20 backdrop-blur-sm border-b border-black/16"
-          : "sticky top-0 bg-background backdrop-blur-sm"
+      className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
+        overVideo ? "bg-black/55 backdrop-blur-sm" : "bg-[#D7E0D0]"
       }`}
     >
       <div className="relative py-0 h-18 flex items-center">
@@ -43,7 +59,7 @@ const Navbar = () => {
             <Link href="/" aria-label="Çöhrə Estetik Klinikası — Ana Səhifə">
               <div className="hidden md:block w-60 h-13">
                 <Image
-                  src={isHome ? "/images/logo-white.png" : "/images/logo-black.png"}
+                  src={overVideo ? "/images/logo-white.png" : "/images/logo-black.png"}
                   width={240}
                   height={40}
                   alt="Çöhrə Estetik Klinikası loqosu"
@@ -53,7 +69,7 @@ const Navbar = () => {
               </div>
               <div className="items-center flex md:hidden w-18 h-10">
                 <Image
-                  src={isHome ? "/images/logo-white.png" : "/images/logo-black.png"}
+                  src={overVideo ? "/images/logo-white.png" : "/images/logo-black.png"}
                   width={140}
                   height={24}
                   alt="Çöhrə Estetik Klinikası loqosu"
@@ -66,7 +82,7 @@ const Navbar = () => {
             <ul
               role="list"
               className={`hidden lg:flex whitespace-nowrap items-center gap-0 list-none m-0 p-0 ${
-                isHome ? "text-white" : "text-black/80"
+                overVideo ? "text-white" : "text-black/80"
               }`}
             >
               {navLinks.map((link) => (
@@ -89,23 +105,23 @@ const Navbar = () => {
                 aria-label={open ? "Menyunu bağla" : "Menyunu aç"}
                 aria-expanded={open}
                 aria-controls="mobile-menu"
-                className="flex flex-col justify-center items-center gap-1.5 cursor-pointer"
+                className="flex flex-col justify-center items-center gap-1.5 w-11 h-11 -mr-2.5 cursor-pointer"
               >
                 <span
                   aria-hidden="true"
-                  className={`w-5.5 h-0.5 bg-black/60 rounded transition-all duration-500 ease-in-out ${
+                  className={`w-5.5 h-0.5 ${overVideo ? "bg-white" : "bg-black/60"} rounded transition-all duration-500 ease-in-out ${
                     open ? "rotate-45 translate-y-2" : ""
                   }`}
                 />
                 <span
                   aria-hidden="true"
-                  className={`w-5.5 h-0.5 bg-black/60 rounded transition-all ${
+                  className={`w-5.5 h-0.5 ${overVideo ? "bg-white" : "bg-black/60"} rounded transition-all ${
                     open ? "opacity-0" : ""
                   }`}
                 />
                 <span
                   aria-hidden="true"
-                  className={`w-5.5 h-0.5 bg-black/60 rounded transition-all duration-500 ease-in-out ${
+                  className={`w-5.5 h-0.5 ${overVideo ? "bg-white" : "bg-black/60"} rounded transition-all duration-500 ease-in-out ${
                     open ? "-rotate-45 -translate-y-2" : ""
                   }`}
                 />
@@ -120,7 +136,7 @@ const Navbar = () => {
             id="mobile-menu"
             role="dialog"
             aria-label="Mobil naviqasiya menyusu"
-            className="absolute top-full left-0 w-full bg-primary z-50 h-screen p-5"
+            className="absolute top-full left-0 w-full bg-primary z-50 h-[calc(100dvh-4.5rem)] overflow-y-auto p-5"
           >
             <Container className="w-full flex flex-col gap-2">
               <nav aria-label="Mobil naviqasiya">

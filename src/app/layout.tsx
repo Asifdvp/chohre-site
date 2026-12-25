@@ -50,9 +50,6 @@ export const metadata: Metadata = {
   },
   // Başlıq, təsvir və şəkil hər səhifənin openGraph-ından götürülür
   twitter: { card: "summary_large_image" },
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 export default function RootLayout({

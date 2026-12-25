@@ -25,7 +25,7 @@ const DetailContent = ({ article }: { article: NewsDetail }) => {
               </>
             )}
           </div>
-          <h1 className="text-base leading-5 md:text-[18px] md:leading-6 font-semibold text-black/80 mb-1">
+          <h1 className="text-lg leading-7 md:text-2xl md:leading-8 font-bold text-black/80 mb-3">
             {article.title}
           </h1>
           {article.description && (
