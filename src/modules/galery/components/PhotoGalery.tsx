@@ -15,6 +15,15 @@ export default function PhotoGalery({ open, setOpen, index, slides }) {
         index={index}
         close={() => setOpen(false)}
         slides={slides}
+        labels={{
+          Previous: "Əvvəlki şəkil",
+          Next: "Növbəti şəkil",
+          Close: "Bağla",
+          "Zoom in": "Yaxınlaşdır",
+          "Zoom out": "Uzaqlaşdır",
+          "Enter Fullscreen": "Tam ekran",
+          "Exit Fullscreen": "Tam ekrandan çıx",
+        }}
         render={{ slide: NextJsImage }}
         plugins={[Zoom, Fullscreen]}
         noScroll={{disabled:false}}

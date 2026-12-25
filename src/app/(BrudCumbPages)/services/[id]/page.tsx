@@ -19,6 +19,10 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
+// Səhifə ilk sorğuda yaradılır və API məlumatı kimi 5 dəqiqə keşdə qalır
+export const revalidate = 300;
+export const generateStaticParams = async () => [];
+
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
   const service = await getServiceById((await params).id);
   if (!service) notFound();
@@ -142,12 +146,12 @@ const ServiceDetail = async ({ params }: Props) => {
               Konsultasiya üçün zəng edin:{" "}
               <a
                 href="tel:+994707086161"
-                className="text-primary hover:underline"
+                className="text-primary-dark hover:underline whitespace-nowrap"
               >
                 070 708 61 61
               </a>{" "}
               və ya{" "}
-              <Link href="/contact" className="text-primary hover:underline">
+              <Link href="/contact" className="text-primary-dark hover:underline whitespace-nowrap">
                 bizə yazın
               </Link>
               .

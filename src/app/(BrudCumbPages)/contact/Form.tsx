@@ -100,7 +100,7 @@ const ContactForm = () => {
         <button
           type="submit"
           disabled={pending}
-          className="text-white bg-primary px-4 py-1.5 rounded-[48px] flex items-center gap-3 cursor-pointer transition-colors duration-300 ease-in-out disabled:opacity-60"
+          className="text-white bg-primary-dark px-4 py-1.5 rounded-[48px] flex items-center gap-3 cursor-pointer transition-colors duration-300 ease-in-out disabled:opacity-60"
         >
           <span>{pending ? "Göndərilir..." : "Göndər"}</span>
           <span className="bg-white w-9 h-9 rounded-full flex items-center justify-center [&_svg_path]:fill-primary">

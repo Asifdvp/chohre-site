@@ -11,7 +11,7 @@ interface IProps {
 
 const DepartmentCard = ({ iconUrl, name, text, link }: IProps) => {
   return (
-    <div className="bg-white py-5 px-4 md:px-6 rounded-lg h-full border border-primary/12">
+    <div className="relative bg-white py-5 px-4 md:px-6 rounded-lg h-full border border-primary/12">
       <div className="p-4.5 w-18 h-18 rounded-[36px] flex justify-center items-center bg-background overflow-hidden">
         {iconUrl ? (
           <div className="relative w-10 h-10">
@@ -36,7 +36,7 @@ const DepartmentCard = ({ iconUrl, name, text, link }: IProps) => {
       <div className="w-8 h-8 rounded-4xl flex justify-center items-center bg-primary">
         <Link
           href={link}
-          className="[&_svg_path]:fill-white"
+          className="[&_svg_path]:fill-white after:absolute after:inset-0"
           aria-label={`${name} haqqında ətraflı`}
         >
           <ArrowIcon aria-hidden="true" />

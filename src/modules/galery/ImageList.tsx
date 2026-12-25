@@ -36,7 +36,7 @@ const ImageList = ({ images }: Props) => {
           <button
             type="button"
             key={image.id}
-            className="cursor-pointer overflow-hidden rounded-lg max-h-100"
+            className="cursor-pointer overflow-hidden rounded-lg aspect-3/4"
             onClick={() => {
               setIndex(i);
               setOpen(true);
@@ -46,8 +46,8 @@ const ImageList = ({ images }: Props) => {
               src={image.src}
               alt={`Çöhrə Estetik Klinikası — qalereya şəkli ${i + 1}`}
               width={400}
-              height={300}
-              className="object-cover object-center w-full hover:scale-105 transition-transform duration-200"
+              height={533}
+              className="object-cover object-center w-full h-full hover:scale-105 transition-transform duration-200"
             />
           </button>
         ))}

@@ -9,14 +9,14 @@ export default function Error({ reset }: { reset: () => void }) {
       </h1>
       <p className="text-text mb-6">
         Bir az sonra yenidən cəhd edin və ya bizə zəng edin:{" "}
-        <a href="tel:+994707086161" className="text-primary hover:underline">
+        <a href="tel:+994707086161" className="text-primary-dark hover:underline whitespace-nowrap">
           070 708 61 61
         </a>
       </p>
       <button
         type="button"
         onClick={reset}
-        className="bg-primary text-white rounded-[48px] px-6 py-2.5 font-medium cursor-pointer"
+        className="bg-primary-dark text-white rounded-[48px] px-6 py-2.5 font-medium cursor-pointer"
       >
         Yenidən cəhd et
       </button>

@@ -18,11 +18,11 @@ const DoctorIamge: React.FC<{
             fill
             priority
             sizes="(max-width: 768px) 90vw, 33vw"
-            className="object-cover"
+            className="object-cover object-top"
           />
         )}
       </div>
-      <div className="absolute bottom-0 left-0 w-full bg-black/48 text-white p-3 z-10 md:px-4">
+      <div className="absolute bottom-0 left-0 w-full bg-black/60 text-white p-3 z-10 md:px-4">
         <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/8 text-white">
           <div className="text-center">
             <p className="text-sm leading-5 font-semibold md:text-[20px] md:leading-7">

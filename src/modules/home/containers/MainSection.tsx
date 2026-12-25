@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import RightArrow from "@/assets/icons/right-arrow.svg";
 import Container from "@/components/shared/Container";
+import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 
@@ -42,6 +43,8 @@ const MainSection = () => {
   const playerContainerRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayer | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
+  // Video real başlayana qədər poster görünür, YouTube-un öz düymələri görünmür
+  const [isReady, setIsReady] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
 
   const createPlayer = () => {
@@ -66,7 +69,9 @@ const MainSection = () => {
       },
       events: {
         onStateChange: (event) => {
-          setIsPlaying(event.data === window.YT.PlayerState.PLAYING);
+          const playing = event.data === window.YT.PlayerState.PLAYING;
+          setIsPlaying(playing);
+          if (playing) setIsReady(true);
         },
       },
     });
@@ -112,11 +117,24 @@ const MainSection = () => {
       />
 
       <section
+        id="hero"
         aria-labelledby="hero-heading"
-        className="relative min-h-[55svh] md:min-h-[80svh] overflow-hidden"
+        className="relative -mt-18 min-h-[max(55svh,26rem)] md:min-h-[max(80svh,26rem)] overflow-hidden bg-primary-dark"
       >
+        <Image
+          src={`https://img.youtube.com/vi/${YOUTUBE_VIDEO_ID}/maxresdefault.jpg`}
+          alt=""
+          fill
+          priority
+          unoptimized
+          className="object-cover"
+        />
         {/* YouTube video background */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div
+          className={`absolute inset-0 z-0 overflow-hidden pointer-events-none transition-opacity duration-700 delay-[3500ms] ${
+            isReady ? "opacity-100" : "opacity-0"
+          }`}
+        >
           <div
             ref={playerContainerRef}
             aria-hidden="true"
@@ -125,10 +143,10 @@ const MainSection = () => {
         </div>
 
         {/* Overlay */}
-        <div className="absolute inset-0 z-10 bg-black/20" />
+        <div className="absolute inset-0 z-10 bg-black/35" />
 
         {/* Content */}
-        <Container className="relative z-20 min-h-[55svh] md:min-h-[80svh] flex items-center justify-center">
+        <Container className="relative z-20 pt-18 min-h-[max(55svh,26rem)] md:min-h-[max(80svh,26rem)] flex items-center justify-center">
           <div className="text-center flex flex-col items-center text-white">
             <h1
               id="hero-heading"
