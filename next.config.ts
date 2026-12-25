@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "healthcohre-2.onrender.com",
+        hostname: "api.cohre.az",
         pathname: "/uploads/**",
       },
     ],

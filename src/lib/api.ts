@@ -1,7 +1,7 @@
 import { IDoctorData } from "@/types";
 
-const API_BASE = process.env.API_BASE_URL ?? "https://healthcohre-2.onrender.com/api/v1";
-const IMAGE_HOST = process.env.IMAGE_HOST ?? "https://healthcohre-2.onrender.com";
+const API_BASE = process.env.API_BASE_URL ?? "https://api.cohre.az/api/v1";
+const IMAGE_HOST = process.env.IMAGE_HOST ?? "https://api.cohre.az";
 
 function toAbsoluteUrl(path: string | null | undefined): string {
   if (!path) return "";
