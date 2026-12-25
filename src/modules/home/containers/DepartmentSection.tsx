@@ -10,6 +10,8 @@ import DepartmentCard from "../components/DepartmentCard";
 
 const DepartmentSection = async () => {
   const services = await getServices();
+  if (services.length === 0) return null;
+
 
   return (
     <section aria-label="Xidmətlərimiz" className="bg-background w-full py-7 md:py-11">

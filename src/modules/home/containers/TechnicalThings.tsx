@@ -10,6 +10,8 @@ import Image from "next/image";
 
 const TechnicalThings = async () => {
   const images = await getGalleryImages();
+  if (images.length === 0) return null;
+
   const preview = images.slice(0, 8);
 
   return (

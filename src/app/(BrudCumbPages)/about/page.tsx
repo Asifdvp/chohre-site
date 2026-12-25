@@ -1,65 +1,32 @@
 import Container from "@/components/shared/Container";
 import Image from "next/image";
 import type { Metadata } from "next";
-import Script from "next/script";
+import JsonLd from "@/components/shared/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Haqqımızda — Çöhrə Estetik Klinikası Bakı",
+export const metadata: Metadata = pageMetadata({
+  title: "Haqqımızda",
   description:
-    "2019-cu ildən Bakıda fəaliyyət göstərən Çöhrə Estetik Klinikası haqqında. Peşəkar dermatoloqlar, beynəlxalq sertifikatlar, müasir avadanlıq və fərdi yanaşma ilə xidmətinizdəyik.",
-  alternates: {
-    canonical: "https://cohre.az/about",
+    "2019-cu ildən Bakıda fəaliyyət göstərən Çöhrə Estetik Klinikası: dermatoloq və kosmetoloqlar, müasir avadanlıq, hər pasiyentə fərdi yanaşma.",
+  path: "/about",
+  image: {
+    url: "/images/about.webp",
+    alt: "Çöhrə Estetik Klinikasının girişi, Bakı",
   },
-  openGraph: {
-    title: "Haqqımızda — Çöhrə Estetik Klinikası",
-    description:
-      "2019-cu ildən Bakıda fəaliyyət göstərən Çöhrə Estetik Klinikası haqqında. Peşəkar dermatoloqlar, müasir avadanlıq.",
-    url: "https://cohre.az/about",
-    images: [
-      {
-        url: "/images/about.webp",
-        width: 1200,
-        height: 630,
-        alt: "Çöhrə Estetik Klinikasının müasir tibbi kabineti",
-      },
-    ],
-  },
-};
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Ana səhifə",
-      item: "https://cohre.az",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Haqqımızda",
-      item: "https://cohre.az/about",
-    },
-  ],
-};
+});
 
 const About = () => {
   return (
     <Container>
-      <Script
-        id="about-breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <JsonLd data={breadcrumbSchema({ name: "Haqqımızda", path: "/about" })} />
       <div className="pb-8 md:pb-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
           <div className="col-span-1 relative aspect-4/3 md:aspect-auto md:h-full">
             <Image
               src="/images/about.webp"
-              alt="Çöhrə Estetik Klinikasının müasir tibbi kabineti — Bakı"
+              alt="Çöhrə Estetik Klinikasının girişi, Bakı"
               fill
+              sizes="(max-width: 768px) 90vw, 33vw"
               className="object-cover rounded-lg"
             />
           </div>

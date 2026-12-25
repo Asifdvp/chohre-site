@@ -5,13 +5,14 @@ import MainSection from "@/modules/home/containers/MainSection";
 import NewsSection from "@/modules/home/containers/NewsSection";
 import TechnicalThings from "@/modules/home/containers/TechnicalThings";
 import type { Metadata } from "next";
-import Script from "next/script";
+import JsonLd from "@/components/shared/JsonLd";
+import { CLINIC_ID, LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title:
     "Çöhrə Estetik Klinikası Bakı — Dermatoloq, Botoks, Lazer, Saç Əkimi",
   description:
-    "Bakıda peşəkar estetik klinika. Botoks, dolğu (filler), mezoterapiya, lazer epilyasiya, akne müalicəsi, saç əkimi FUE. 20+ illik təcrübəli dermatoloqlar. Pulsuz konsultasiya — 070 708 61 61",
+    "Bakıda peşəkar estetik klinika. Botoks, filler, mezoterapiya, lazer epilyasiya, akne müalicəsi, FUE saç əkimi. Pulsuz konsultasiya: 070 708 61 61",
   alternates: {
     canonical: "https://cohre.az",
   },
@@ -20,27 +21,27 @@ export const metadata: Metadata = {
 const medicalClinicSchema = {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
-  "@id": "https://cohre.az/#clinic",
+  "@id": CLINIC_ID,
   name: "Çöhrə Estetik Klinikası",
   alternateName: "Cohre Estetik",
   url: "https://cohre.az",
-  logo: "https://cohre.az/favicon.ico",
-  image: "https://cohre.az/images/mainSection.webp",
+  logo: LOGO_URL,
+  image: "https://cohre.az/images/about.webp",
   description:
     "Bakıda estetik dermatologiya və kosmetologiya klinikası. Botoks, filler, mezoterapiya, lazer, akne müalicəsi, saç əkimi FUE.",
   telephone: "+994707086161",
   email: "chohreestetic@gmail.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "65 Xocalı prospekti",
+    streetAddress: "Xocalı prospekti 65",
     addressLocality: "Bakı",
     addressRegion: "Bakı",
     addressCountry: "AZ",
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: "40.38327836982031",
-    longitude: "49.87860672902113",
+    latitude: 40.38327836982031,
+    longitude: 49.87860672902113,
   },
   openingHoursSpecification: [
     {
@@ -62,42 +63,26 @@ const medicalClinicSchema = {
     "https://www.facebook.com/share/175BwgZKWr/",
     "https://www.youtube.com/channel/UC1-IViTGbYfEWolkdmuweDg",
   ],
-  medicalSpecialty: [
-    "Dermatology",
-    "Cosmetology",
-    "Aesthetic Medicine",
-  ],
+  medicalSpecialty: "Dermatology",
   priceRange: "$$",
   currenciesAccepted: "AZN",
   paymentAccepted: "Cash, Credit Card",
 };
 
-const breadcrumbSchema = {
+const websiteSchema = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Ana səhifə",
-      item: "https://cohre.az",
-    },
-  ],
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: "Cohre Estetik",
+  url: SITE_URL,
+  inLanguage: "az",
 };
 
 const Home = () => {
   return (
     <>
-      <Script
-        id="medical-clinic-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalClinicSchema) }}
-      />
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <JsonLd data={medicalClinicSchema} />
+      <JsonLd data={websiteSchema} />
       <MainSection />
       <CountSection />
       <DepartmentSection />

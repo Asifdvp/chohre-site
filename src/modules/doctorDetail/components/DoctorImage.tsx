@@ -10,22 +10,17 @@ const DoctorIamge: React.FC<{
   return (
     <div className="relative group w-full aspect-3/4  md:h-100 rounded-md overflow-hidden  bg-white/8">
       {/* Doctor Image */}
-      {/* <div className="w-full h-full">
-        <Image
-          src={doctor.image}
-          alt={doctor.name}
-          fill
-          className="object-cover "
-        /> */}
       <div className="w-full h-full">
-        <Image
-          src={doctor.image}
-          alt={doctor.name}
-          fill
-          className="object-cover"
-        />
-
-        {/* Name Tag */}
+        {doctor.image && (
+          <Image
+            src={doctor.image}
+            alt={`${doctor.name} — ${doctor.specialty}`}
+            fill
+            priority
+            sizes="(max-width: 768px) 90vw, 33vw"
+            className="object-cover"
+          />
+        )}
       </div>
       <div className="absolute bottom-0 left-0 w-full bg-black/48 text-white p-3 z-10 md:px-4">
         <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/8 text-white">

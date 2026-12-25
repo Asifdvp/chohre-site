@@ -12,6 +12,7 @@ const navLinks = [
   { href: "/doctors", label: "Həkimlər" },
   { href: "/media", label: "Xəbərlər" },
   { href: "/galery", label: "Qalereya" },
+  { href: "/contact", label: "Əlaqə" },
 ];
 
 const Navbar = () => {
@@ -64,7 +65,7 @@ const Navbar = () => {
             {/* Desktop navigation */}
             <ul
               role="list"
-              className={`hidden md:flex items-center gap-0 list-none m-0 p-0 ${
+              className={`hidden lg:flex whitespace-nowrap items-center gap-0 list-none m-0 p-0 ${
                 isHome ? "text-white" : "text-black/80"
               }`}
             >
@@ -82,7 +83,7 @@ const Navbar = () => {
             </ul>
 
             {/* Mobile hamburger button */}
-            <div className="my-auto block md:hidden">
+            <div className="my-auto block lg:hidden">
               <button
                 onClick={() => setOpen(!open)}
                 aria-label={open ? "Menyunu bağla" : "Menyunu aç"}

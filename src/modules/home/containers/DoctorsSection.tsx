@@ -10,6 +10,8 @@ import DoctorCard from "../components/DoctorCard";
 
 const DoctorSection = async () => {
   const doctors = await getDoctors();
+  if (doctors.length === 0) return null;
+
   return (
     <div className="bg-background w-full py-7 px-2 md:py-11">
       <Container>

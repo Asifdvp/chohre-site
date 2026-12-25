@@ -93,6 +93,11 @@ const Footer = () => {
                       Qalereya
                     </Link>
                   </li>
+                  <li>
+                    <Link href="/contact" className="hover:text-primary duration-300 ease-in-out">
+                      Əlaqə
+                    </Link>
+                  </li>
                 </ul>
               </nav>
             </div>
@@ -140,18 +145,20 @@ const Footer = () => {
 
                   <li className="flex items-center gap-2">
                     <ClockIcon aria-hidden="true" />
-                    <span>İş saatları: Bazar. – Şənbə, 10:00–19:00</span>
+                    <span>İş saatları: Bazar ertəsi – Şənbə, 10:00–19:00</span>
                   </li>
                 </ul>
               </address>
             </div>
 
-            <div
+            <button
+              type="button"
+              aria-label="Səhifənin əvvəlinə qayıt"
               className="md:col-span-1 text-right w-13 h-13 rounded-[50%] bg-white flex items-center justify-center cursor-pointer transition-colors duration-300"
               onClick={handleScrollToTop}
             >
-              <ArrowIcon />
-            </div>
+              <ArrowIcon aria-hidden="true" />
+            </button>
           </div>
         </div>
         <div className="border-t border-black/10  py-4 md:py-5 text-text font-normal text-[14px] leading-5">

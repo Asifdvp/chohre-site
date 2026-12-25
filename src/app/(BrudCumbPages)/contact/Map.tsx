@@ -5,6 +5,7 @@ const GoogleMapComponent = () => {
   return (
     <div className="w-full h-full rounded-md overflow-hidden relative">
       <iframe
+        title="Çöhrə Estetik Klinikası xəritədə: Xocalı prospekti 65, Bakı"
         src="https://www.google.com/maps?q=40.38327836982031,49.87860672902113&z=15&output=embed"
         width="100%"
         height="100%"
@@ -15,12 +16,13 @@ const GoogleMapComponent = () => {
       ></iframe>
 
       {/* Overlay div */}
-      <div className="w-[80%] text-sm font-medium leading-5 absolute bottom-3 left-1/2 -translate-x-1/2 rounded-lg bg-[#FEFEFE] bg-opacity-90 py-3 px-4 shadow-md text-center text-black/60">
-<div className="mb-2 flex gap-4 items-center">
-    <div className="flex items-center gap-2"><PhoneIcon/> 070 708 61 61</div>
-    <div  className="flex items-center gap-2"><MailIcon/> chohreestetic@gmail.com</div>
+      <div className="w-[92%] text-sm font-medium leading-5 absolute bottom-3 left-1/2 -translate-x-1/2 rounded-lg bg-[#FEFEFE] bg-opacity-90 py-3 px-2 shadow-md text-center text-black/60">
+<div className="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1 items-center">
+    <div className="flex items-center gap-2"><PhoneIcon aria-hidden="true" /> <a href="tel:+994707086161">070 708 61 61</a></div>
+    <div  className="flex items-center gap-2"><MailIcon aria-hidden="true" /> <a href="mailto:chohreestetic@gmail.com">chohreestetic@gmail.com</a></div>
 </div>
-<div>İş saatları: 10:00–19:00, Bazar.–Şənbə</div>
+<div>Xocalı prospekti 65, Bakı</div>
+<div>İş saatları: Bazar ertəsi – Şənbə, 10:00–19:00</div>
       </div>
     </div>
   );

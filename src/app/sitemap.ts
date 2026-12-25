@@ -1,86 +1,28 @@
 import type { MetadataRoute } from "next";
-import doctors from "@/data/doctors.json";
-import news from "@/data/news.json";
+import { getDoctors, getNewsList, getServices } from "@/lib/api";
+import { toIsoDate } from "@/lib/date";
+import { SITE_URL } from "@/lib/seo";
 
-const BASE_URL = "https://cohre.az";
+export const revalidate = 300;
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/services`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/services/1`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/services/2`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/services/3`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/services/4`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/doctors`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/media`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/galery`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
+const STATIC_PATHS = [
+  "", "/about", "/services", "/doctors", "/media", "/galery", "/contact",
+];
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [services, doctors, news] = await Promise.all([
+    getServices(),
+    getDoctors(),
+    getNewsList(),
+  ]);
+
+  return [
+    ...STATIC_PATHS.map((path) => ({ url: `${SITE_URL}${path}` })),
+    ...services.map(({ id }) => ({ url: `${SITE_URL}/services/${id}` })),
+    ...doctors.map(({ id }) => ({ url: `${SITE_URL}/doctors/${id}` })),
+    ...news.map(({ id, date }) => ({
+      url: `${SITE_URL}/media/${id}`,
+      lastModified: toIsoDate(date),
+    })),
   ];
-
-  const doctorPages: MetadataRoute.Sitemap = doctors.map((doctor) => ({
-    url: `${BASE_URL}/doctors/${doctor.id}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  const newsPages: MetadataRoute.Sitemap = news.map((article) => ({
-    url: `${BASE_URL}/media/${article.id}`,
-    lastModified: new Date(),
-    changeFrequency: "yearly" as const,
-    priority: 0.6,
-  }));
-
-  return [...staticPages, ...doctorPages, ...newsPages];
 }

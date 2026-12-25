@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/carousel";
 import { MediaImage } from "@/types";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface ImageGalleryProps {
   images: MediaImage[];
@@ -14,15 +14,10 @@ interface ImageGalleryProps {
 }
 
 export default function ImageGallery({ images, title }: ImageGalleryProps) {
-  const [activeImage, setACtiveImage] = useState<MediaImage | null>(null);
-
-  useEffect(() => {
-    const mainImage = images.find((image) => image.isMain);
-    if (mainImage) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setACtiveImage(mainImage);
-    }
-  }, [images]);
+  // İlk şəkil server HTML-ində də olsun deyə dərhal seçilir
+  const [activeImage, setACtiveImage] = useState<MediaImage | undefined>(
+    () => images.find((image) => image.isMain) ?? images[0],
+  );
 
   return (
     <div className="w-full ">
@@ -33,7 +28,7 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
             alt={title ?? "Çöhrə Estetik Klinikası — məqalə şəkli"}
             fill
             className="object-cover rounded-md"
-            sizes="100vw"
+            sizes="(max-width: 768px) 90vw, 33vw"
             priority
           />
         )}

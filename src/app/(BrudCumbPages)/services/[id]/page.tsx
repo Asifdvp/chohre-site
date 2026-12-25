@@ -1,104 +1,80 @@
 import Container from "@/components/shared/Container";
-import Image from "next/image";
-import type { Metadata } from "next";
-import Script from "next/script";
-import { notFound } from "next/navigation";
-import { getServiceById } from "@/lib/api";
+import JsonLd from "@/components/shared/JsonLd";
 import ShowHTMLContent from "@/components/shared/ShowHTMLContent";
+import { getServiceById } from "@/lib/api";
+import {
+  breadcrumbSchema,
+  CLINIC_ID,
+  pageMetadata,
+  SITE_NAME,
+  SITE_URL,
+  toPlainText,
+} from "@/lib/seo";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
-  const { id } = await params;
-  const service = await getServiceById(Number(id));
+  const service = await getServiceById((await params).id);
+  if (!service) notFound();
 
-  if (!service) {
-    return {
-      title: "Xidmət — Çöhrə Estetik Klinikası",
-      description: "Çöhrə Estetik Klinikasının xidmətləri.",
-    };
-  }
-
-  return {
-    title: `${service.name} — Çöhrə Estetik Klinikası Bakı`,
-    description: `Çöhrə Estetik Klinikasında ${service.name} xidməti. Bakıda peşəkar dermatoloqlar. Pulsuz konsultasiya — 070 708 61 61`,
-    alternates: {
-      canonical: `https://cohre.az/services/${id}`,
-    },
-    openGraph: {
-      title: `${service.name} — Çöhrə Estetik Klinikası`,
-      url: `https://cohre.az/services/${id}`,
-      ...(service.imageUrl && {
-        images: [{ url: service.imageUrl, width: 1200, height: 630, alt: service.imageAlt }],
-      }),
-    },
-  };
+  return pageMetadata({
+    title: `${service.name} Bakıda`,
+    description:
+      toPlainText(service.description) ||
+      `${service.name} — ${SITE_NAME}, Bakı. Konsultasiya: 070 708 61 61`,
+    path: `/services/${service.id}`,
+    image: service.imageUrl
+      ? { url: service.imageUrl, alt: service.imageAlt || service.name }
+      : undefined,
+  });
 };
 
 const ServiceDetail = async ({ params }: Props) => {
-  const { id } = await params;
-  const service = await getServiceById(Number(id));
-
+  const service = await getServiceById((await params).id);
   if (!service) notFound();
 
-  const medicalProcedureSchema = {
+  const path = `/services/${service.id}`;
+  const serviceSchema = {
     "@context": "https://schema.org",
-    "@type": "MedicalProcedure",
+    "@type": "Service",
     name: service.name,
-    procedureType: "Noninvasive",
-    bodyLocation: "Dəri",
-    followup: "Həkim məsləhəti",
-    preparation: "Pulsuz ilkin konsultasiya",
-    performedBy: {
+    description: toPlainText(service.description, 300) || undefined,
+    image: service.imageUrl || undefined,
+    url: `${SITE_URL}${path}`,
+    areaServed: "Bakı",
+    provider: {
       "@type": "MedicalClinic",
-      name: "Çöhrə Estetik Klinikası",
-      url: "https://cohre.az",
+      "@id": CLINIC_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
       telephone: "+994707086161",
     },
   };
-
-  const breadcrumbSchema = {
+  const faqSchema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Ana səhifə", item: "https://cohre.az" },
-      { "@type": "ListItem", position: 2, name: "Xidmətlər", item: "https://cohre.az/services" },
-      { "@type": "ListItem", position: 3, name: service.name, item: `https://cohre.az/services/${id}` },
-    ],
+    "@type": "FAQPage",
+    mainEntity: service.faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
-
-  const faqSchema = service.faq.length > 0
-    ? {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: service.faq.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answer },
-        })),
-      }
-    : null;
 
   return (
     <Container>
-      <Script
-        id="service-procedure-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalProcedureSchema) }}
-      />
-      {faqSchema && (
-        <Script
-          id="service-faq-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      )}
-      <Script
-        id="service-breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      <JsonLd data={serviceSchema} />
+      {service.faq.length > 0 && <JsonLd data={faqSchema} />}
+      <JsonLd
+        data={breadcrumbSchema(
+          { name: "Xidmətlər", path: "/services" },
+          { name: service.name, path },
+        )}
       />
 
       <div className="pb-8 md:pb-12">
@@ -111,6 +87,8 @@ const ServiceDetail = async ({ params }: Props) => {
                 src={service.imageUrl}
                 alt={service.imageAlt || service.name}
                 fill
+                priority
+                sizes="(max-width: 768px) 90vw, 33vw"
                 className="object-cover rounded-lg"
               />
             </div>
@@ -160,6 +138,20 @@ const ServiceDetail = async ({ params }: Props) => {
               </div>
             )}
 
+            <p className="mt-4 font-medium text-black/70">
+              Konsultasiya üçün zəng edin:{" "}
+              <a
+                href="tel:+994707086161"
+                className="text-primary hover:underline"
+              >
+                070 708 61 61
+              </a>{" "}
+              və ya{" "}
+              <Link href="/contact" className="text-primary hover:underline">
+                bizə yazın
+              </Link>
+              .
+            </p>
           </div>
 
         </div>

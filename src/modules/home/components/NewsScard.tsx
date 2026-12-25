@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { formatDate } from "@/lib/date";
 import type { NewsItem } from "@/lib/api";
 
 const NewsScard = ({ card }: { card: NewsItem }) => {
@@ -11,6 +12,7 @@ const NewsScard = ({ card }: { card: NewsItem }) => {
             <Image
               src={card.mainImageUrl}
               fill
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover"
               alt={card.title}
             />
@@ -18,7 +20,7 @@ const NewsScard = ({ card }: { card: NewsItem }) => {
         </div>
         <div className="p-3">
           <div className="font-medium text-[12px] leading-4 text-black/60 mb-1">
-            {card.date}
+            {formatDate(card.date)}
           </div>
           <div className="text-black/80 font-semibold text-sm leading-5">
             {card.title}
